@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database — SteamDB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" class="logo"><i class="fas fa-database"></i><span>SteamDB</span></a>
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for games, apps, packages, developers..." class="search-input">
+                    <span class="search-shortcut">/</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <div class="dropdown-wrapper">
+                    <a href="sales.html" class="nav-link"><i class="fas fa-percent"></i> Sales <i class="fas fa-chevron-down caret"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-fire"></i> Current Sales</a>
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-percentage"></i> Upcoming Sales</a>
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-history"></i> Price History</a>
+                    </div>
+                </div>
+                <div class="dropdown-wrapper">
+                    <a href="charts.html" class="nav-link"><i class="fas fa-chart-bar"></i> Charts <i class="fas fa-chevron-down caret"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-users"></i> Most Played</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-chart-line"></i> Trending</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-star"></i> Top Rated</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-clock"></i> New Releases</a>
+                    </div>
+                </div>
+                <div class="dropdown-wrapper">
+                    <a href="database.html" class="nav-link nav-active"><i class="fas fa-database"></i> Database <i class="fas fa-chevron-down caret"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-gamepad"></i> Apps</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-box-open"></i> Packages</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-cubes"></i> Bundles</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-user-tag"></i> Developers</a>
+                    </div>
+                </div>
+                <a href="calculator.html" class="nav-link"><i class="fas fa-calculator"></i> Calculator</a>
+                <a href="calendar.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Calendar</a>
+                <div class="divider"></div>
+                <button class="sign-in-btn"><i class="fab fa-steam"></i> Sign in</button>
+            </div>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="page-hero">
+        <div class="page-hero-inner">
+            <div class="page-hero-title">
+                <i class="fas fa-database text-purple"></i>
+                <div>
+                    <h1>Steam Database</h1>
+                    <p>Browse all apps, packages, bundles and developers on Steam</p>
+                </div>
+            </div>
+            <div class="page-hero-stats">
+                <div class="hero-stat"><span class="hero-stat-val">171,842</span><span class="hero-stat-label">Apps</span></div>
+                <div class="hero-stat-sep"></div>
+                <div class="hero-stat"><span class="hero-stat-val">524,193</span><span class="hero-stat-label">Packages</span></div>
+                <div class="hero-stat-sep"></div>
+                <div class="hero-stat"><span class="hero-stat-val">8,342</span><span class="hero-stat-label">Bundles</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Type Tabs -->
+    <div class="tabs-bar">
+        <button class="tab-btn tab-active">Apps</button>
+        <button class="tab-btn">Packages</button>
+        <button class="tab-btn">Bundles</button>
+        <button class="tab-btn">Developers</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar-wrap">
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Type</label>
+                <select class="filter-select">
+                    <option>All</option>
+                    <option>Game</option>
+                    <option>DLC</option>
+                    <option>Application</option>
+                    <option>Tool</option>
+                    <option>Demo</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>OS</label>
+                <select class="filter-select">
+                    <option>All</option>
+                    <option>Windows</option>
+                    <option>macOS</option>
+                    <option>Linux</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Sort By</label>
+                <select class="filter-select">
+                    <option>App ID (Desc)</option>
+                    <option>App ID (Asc)</option>
+                    <option>Name</option>
+                    <option>Peak Players</option>
+                </select>
+            </div>
+            <button class="filter-btn"><i class="fas fa-search"></i> Search Apps</button>
+        </div>
+    </div>
+
+    <main class="page-main">
+        <div class="table-container glass-panel">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>App ID</th>
+                        <th>Icon</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th class="text-right">Peak Players</th>
+                        <th class="text-right">Review Score</th>
+                        <th class="text-right">Released</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="col-id"><a href="#">2835570</a></td>
+                        <td><img src="https://steamcdn-a.akamaihd.net/steam/apps/730/capsule_sm_120.jpg" class="game-icon" alt=""></td>
+                        <td><a href="#" class="game-name">Counter-Strike 2</a></td>
+                        <td><span class="type-badge type-game">Game</span></td>
+                        <td class="text-right num-cell">1,818,773</td>
+                        <td class="text-right"><span class="review overwhelm">Very Positive</span></td>
+                        <td class="text-right num-cell muted-text">Sep 27, 2023</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">1086940</a></td>
+                        <td><img src="https://steamcdn-a.akamaihd.net/steam/apps/1086940/capsule_sm_120.jpg" class="game-icon" alt=""></td>
+                        <td><a href="#" class="game-name">Baldur's Gate 3</a></td>
+                        <td><span class="type-badge type-game">Game</span></td>
+                        <td class="text-right num-cell">875,343</td>
+                        <td class="text-right"><span class="review overwhelm">Overwhelmingly +</span></td>
+                        <td class="text-right num-cell muted-text">Aug 3, 2023</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">1245620</a></td>
+                        <td><img src="https://steamcdn-a.akamaihd.net/steam/apps/1245620/capsule_sm_120.jpg" class="game-icon" alt=""></td>
+                        <td><a href="#" class="game-name">Elden Ring</a></td>
+                        <td><span class="type-badge type-game">Game</span></td>
+                        <td class="text-right num-cell">953,426</td>
+                        <td class="text-right"><span class="review overwhelm">Overwhelmingly +</span></td>
+                        <td class="text-right num-cell muted-text">Feb 25, 2022</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">1091500</a></td>
+                        <td><img src="https://steamcdn-a.akamaihd.net/steam/apps/1091500/capsule_sm_120.jpg" class="game-icon" alt=""></td>
+                        <td><a href="#" class="game-name">Cyberpunk 2077</a></td>
+                        <td><span class="type-badge type-game">Game</span></td>
+                        <td class="text-right num-cell">1,054,388</td>
+                        <td class="text-right"><span class="review very-pos">Very Positive</span></td>
+                        <td class="text-right num-cell muted-text">Dec 10, 2020</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">271590</a></td>
+                        <td><img src="https://steamcdn-a.akamaihd.net/steam/apps/271590/capsule_sm_120.jpg" class="game-icon" alt=""></td>
+                        <td><a href="#" class="game-name">Grand Theft Auto V</a></td>
+                        <td><span class="type-badge type-game">Game</span></td>
+                        <td class="text-right num-cell">364,548</td>
+                        <td class="text-right"><span class="review very-pos">Very Positive</span></td>
+                        <td class="text-right num-cell muted-text">Apr 14, 2015</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">570</a></td>
+                        <td><img src="https://steamcdn-a.akamaihd.net/steam/apps/570/capsule_sm_120.jpg" class="game-icon" alt=""></td>
+                        <td><a href="#" class="game-name">Dota 2</a></td>
+                        <td><span class="type-badge type-game">Game</span></td>
+                        <td class="text-right num-cell">1,295,114</td>
+                        <td class="text-right"><span class="review mostly-pos">Mostly Positive</span></td>
+                        <td class="text-right num-cell muted-text">Jul 9, 2013</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">413150</a></td>
+                        <td><img src="https://steamcdn-a.akamaihd.net/steam/apps/413150/capsule_sm_120.jpg" class="game-icon" alt=""></td>
+                        <td><a href="#" class="game-name">Stardew Valley</a></td>
+                        <td><span class="type-badge type-game">Game</span></td>
+                        <td class="text-right num-cell">132,041</td>
+                        <td class="text-right"><span class="review overwhelm">Overwhelmingly +</span></td>
+                        <td class="text-right num-cell muted-text">Feb 26, 2016</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">292030</a></td>
+                        <td><img src="https://steamcdn-a.akamaihd.net/steam/apps/292030/capsule_sm_120.jpg" class="game-icon" alt=""></td>
+                        <td><a href="#" class="game-name">The Witcher 3: Wild Hunt</a></td>
+                        <td><span class="type-badge type-game">Game</span></td>
+                        <td class="text-right num-cell">228,862</td>
+                        <td class="text-right"><span class="review overwhelm">Overwhelmingly +</span></td>
+                        <td class="text-right num-cell muted-text">May 18, 2015</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">1623730</a></td>
+                        <td><img src="https://steamcdn-a.akamaihd.net/steam/apps/1623730/capsule_sm_120.jpg" class="game-icon" alt=""></td>
+                        <td><a href="#" class="game-name">Palworld</a></td>
+                        <td><span class="type-badge type-game">Game</span></td>
+                        <td class="text-right num-cell">2,101,867</td>
+                        <td class="text-right"><span class="review very-pos">Very Positive</span></td>
+                        <td class="text-right num-cell muted-text">Jan 19, 2024</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">1174180</a></td>
+                        <td><img src="https://steamcdn-a.akamaihd.net/steam/apps/1174180/capsule_sm_120.jpg" class="game-icon" alt=""></td>
+                        <td><a href="#" class="game-name">Red Dead Redemption 2</a></td>
+                        <td><span class="type-badge type-game">Game</span></td>
+                        <td class="text-right num-cell">139,091</td>
+                        <td class="text-right"><span class="review overwhelm">Overwhelmingly +</span></td>
+                        <td class="text-right num-cell muted-text">Dec 5, 2019</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span class="page-dots">...</span>
+            <button class="page-btn">1,718</button>
+            <button class="page-btn page-next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo"><i class="fas fa-database"></i> SteamDB</div>
+            <div class="footer-links"><a href="#">About</a><a href="#">FAQ</a><a href="#">Discord</a><a href="#">Twitter</a><a href="#">Extension</a><a href="#">API</a></div>
+            <div class="footer-legal"><p>Not affiliated with Valve Corporation. All trademarks are property of their respective owners.</p></div>
+        </div>
+    </footer>
+</body>
+</html>

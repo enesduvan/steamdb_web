@@ -1,0 +1,258 @@
+<!-- NAV PARTIAL - Her sayfada aynı navbar TEMPLATE -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Sales — SteamDB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" class="logo"><i class="fas fa-database"></i><span>SteamDB</span></a>
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for games, apps, packages, developers..." class="search-input">
+                    <span class="search-shortcut">/</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <div class="dropdown-wrapper">
+                    <a href="sales.html" class="nav-link nav-active"><i class="fas fa-percent"></i> Sales <i class="fas fa-chevron-down caret"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-fire"></i> Current Sales</a>
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-percentage"></i> Upcoming Sales</a>
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-history"></i> Price History</a>
+                    </div>
+                </div>
+                <div class="dropdown-wrapper">
+                    <a href="charts.html" class="nav-link"><i class="fas fa-chart-bar"></i> Charts <i class="fas fa-chevron-down caret"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-users"></i> Most Played</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-chart-line"></i> Trending</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-star"></i> Top Rated</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-clock"></i> New Releases</a>
+                    </div>
+                </div>
+                <div class="dropdown-wrapper">
+                    <a href="database.html" class="nav-link"><i class="fas fa-database"></i> Database <i class="fas fa-chevron-down caret"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-gamepad"></i> Apps</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-box-open"></i> Packages</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-cubes"></i> Bundles</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-user-tag"></i> Developers</a>
+                    </div>
+                </div>
+                <a href="calculator.html" class="nav-link"><i class="fas fa-calculator"></i> Calculator</a>
+                <a href="calendar.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Calendar</a>
+                <div class="divider"></div>
+                <button class="sign-in-btn"><i class="fab fa-steam"></i> Sign in</button>
+            </div>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-hero">
+        <div class="page-hero-inner">
+            <div class="page-hero-title">
+                <i class="fas fa-percent text-orange"></i>
+                <div>
+                    <h1>Steam Sales</h1>
+                    <p>Games currently on sale — updated hourly</p>
+                </div>
+            </div>
+            <div class="page-hero-stats">
+                <div class="hero-stat"><span class="hero-stat-val">42,819</span><span class="hero-stat-label">Games on Sale</span></div>
+                <div class="hero-stat-sep"></div>
+                <div class="hero-stat"><span class="hero-stat-val">$4.2B</span><span class="hero-stat-label">Total Savings</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar-wrap">
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Sort By</label>
+                <select class="filter-select">
+                    <option>Discount %</option>
+                    <option>Price (Low → High)</option>
+                    <option>Price (High → Low)</option>
+                    <option>Review Score</option>
+                    <option>Recent</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Min Discount</label>
+                <select class="filter-select">
+                    <option>Any</option>
+                    <option>25%+</option>
+                    <option>50%+</option>
+                    <option>75%+</option>
+                    <option>90%+</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Price</label>
+                <select class="filter-select">
+                    <option>Any</option>
+                    <option>Free</option>
+                    <option>Under $5</option>
+                    <option>Under $10</option>
+                    <option>Under $20</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Type</label>
+                <select class="filter-select">
+                    <option>All</option>
+                    <option>Games</option>
+                    <option>DLC</option>
+                    <option>Software</option>
+                </select>
+            </div>
+            <button class="filter-btn"><i class="fas fa-sliders-h"></i> More Filters</button>
+        </div>
+    </div>
+
+    <!-- Sales Table -->
+    <main class="page-main">
+        <div class="table-container glass-panel">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>App ID</th>
+                        <th>Game</th>
+                        <th class="text-center">Discount</th>
+                        <th class="text-right">Original</th>
+                        <th class="text-right">Sale Price</th>
+                        <th class="text-right">Reviews</th>
+                        <th class="text-right">Ends</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="col-id"><a href="#">2835950</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/1086940/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Baldur's Gate 3</a></div></td>
+                        <td class="text-center"><span class="discount-badge">-25%</span></td>
+                        <td class="text-right num-cell">$59.99</td>
+                        <td class="text-right num-cell sale-price">$44.99</td>
+                        <td class="text-right"><span class="review overwhelm">Overwhelmingly Positive</span></td>
+                        <td class="text-right num-cell muted-text">Apr 15</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">1245620</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/1245620/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Elden Ring</a></div></td>
+                        <td class="text-center"><span class="discount-badge">-40%</span></td>
+                        <td class="text-right num-cell">$59.99</td>
+                        <td class="text-right num-cell sale-price">$35.99</td>
+                        <td class="text-right"><span class="review very-pos">Very Positive</span></td>
+                        <td class="text-right num-cell muted-text">Apr 20</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">292030</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/292030/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">The Witcher 3: Wild Hunt</a></div></td>
+                        <td class="text-center"><span class="discount-badge high-disc">-70%</span></td>
+                        <td class="text-right num-cell">$39.99</td>
+                        <td class="text-right num-cell sale-price">$11.99</td>
+                        <td class="text-right"><span class="review overwhelm">Overwhelmingly Positive</span></td>
+                        <td class="text-right num-cell muted-text">Apr 22</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">1091500</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/1091500/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Cyberpunk 2077</a></div></td>
+                        <td class="text-center"><span class="discount-badge">-50%</span></td>
+                        <td class="text-right num-cell">$59.99</td>
+                        <td class="text-right num-cell sale-price">$29.99</td>
+                        <td class="text-right"><span class="review very-pos">Very Positive</span></td>
+                        <td class="text-right num-cell muted-text">Apr 18</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">374320</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/374320/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Dark Souls III</a></div></td>
+                        <td class="text-center"><span class="discount-badge high-disc">-75%</span></td>
+                        <td class="text-right num-cell">$59.99</td>
+                        <td class="text-right num-cell sale-price">$14.99</td>
+                        <td class="text-right"><span class="review overwhelm">Overwhelmingly Positive</span></td>
+                        <td class="text-right num-cell muted-text">Apr 25</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">2215430</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/2215430/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Hogwarts Legacy</a></div></td>
+                        <td class="text-center"><span class="discount-badge">-35%</span></td>
+                        <td class="text-right num-cell">$59.99</td>
+                        <td class="text-right num-cell sale-price">$38.99</td>
+                        <td class="text-right"><span class="review very-pos">Very Positive</span></td>
+                        <td class="text-right num-cell muted-text">Apr 12</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">1817070</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/1817070/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Wo Long: Fallen Dynasty</a></div></td>
+                        <td class="text-center"><span class="discount-badge high-disc">-80%</span></td>
+                        <td class="text-right num-cell">$49.99</td>
+                        <td class="text-right num-cell sale-price">$9.99</td>
+                        <td class="text-right"><span class="review mostly-pos">Mostly Positive</span></td>
+                        <td class="text-right num-cell muted-text">Apr 30</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">1174180</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/1174180/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Red Dead Redemption 2</a></div></td>
+                        <td class="text-center"><span class="discount-badge">-50%</span></td>
+                        <td class="text-right num-cell">$59.99</td>
+                        <td class="text-right num-cell sale-price">$29.99</td>
+                        <td class="text-right"><span class="review overwhelm">Overwhelmingly Positive</span></td>
+                        <td class="text-right num-cell muted-text">May 01</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">413150</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/413150/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Stardew Valley</a></div></td>
+                        <td class="text-center"><span class="discount-badge high-disc">-35%</span></td>
+                        <td class="text-right num-cell">$14.99</td>
+                        <td class="text-right num-cell sale-price">$9.74</td>
+                        <td class="text-right"><span class="review overwhelm">Overwhelmingly Positive</span></td>
+                        <td class="text-right num-cell muted-text">Apr 14</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">1551360</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/1551360/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Forza Horizon 5</a></div></td>
+                        <td class="text-center"><span class="discount-badge high-disc">-55%</span></td>
+                        <td class="text-right num-cell">$59.99</td>
+                        <td class="text-right num-cell sale-price">$26.99</td>
+                        <td class="text-right"><span class="review overwhelm">Overwhelmingly Positive</span></td>
+                        <td class="text-right num-cell muted-text">Apr 17</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span class="page-dots">...</span>
+            <button class="page-btn">428</button>
+            <button class="page-btn page-next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo"><i class="fas fa-database"></i> SteamDB</div>
+            <div class="footer-links">
+                <a href="#">About</a><a href="#">FAQ</a><a href="#">Discord</a>
+                <a href="#">Twitter</a><a href="#">Extension</a><a href="#">API</a>
+            </div>
+            <div class="footer-legal"><p>Not affiliated with Valve Corporation. All trademarks are property of their respective owners.</p></div>
+        </div>
+    </footer>
+</body>
+</html>

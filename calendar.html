@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Release Calendar — SteamDB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" class="logo"><i class="fas fa-database"></i><span>SteamDB</span></a>
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for games, apps, packages, developers..." class="search-input">
+                    <span class="search-shortcut">/</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <div class="dropdown-wrapper">
+                    <a href="sales.html" class="nav-link"><i class="fas fa-percent"></i> Sales <i class="fas fa-chevron-down caret"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-fire"></i> Current Sales</a>
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-percentage"></i> Upcoming Sales</a>
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-history"></i> Price History</a>
+                    </div>
+                </div>
+                <div class="dropdown-wrapper">
+                    <a href="charts.html" class="nav-link"><i class="fas fa-chart-bar"></i> Charts <i class="fas fa-chevron-down caret"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-users"></i> Most Played</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-chart-line"></i> Trending</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-star"></i> Top Rated</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-clock"></i> New Releases</a>
+                    </div>
+                </div>
+                <div class="dropdown-wrapper">
+                    <a href="database.html" class="nav-link"><i class="fas fa-database"></i> Database <i class="fas fa-chevron-down caret"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-gamepad"></i> Apps</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-box-open"></i> Packages</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-cubes"></i> Bundles</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-user-tag"></i> Developers</a>
+                    </div>
+                </div>
+                <a href="calculator.html" class="nav-link"><i class="fas fa-calculator"></i> Calculator</a>
+                <a href="calendar.html" class="nav-link nav-active"><i class="fas fa-calendar-alt"></i> Calendar</a>
+                <div class="divider"></div>
+                <button class="sign-in-btn"><i class="fab fa-steam"></i> Sign in</button>
+            </div>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="page-hero">
+        <div class="page-hero-inner">
+            <div class="page-hero-title">
+                <i class="fas fa-calendar-alt text-gold"></i>
+                <div>
+                    <h1>Release Calendar</h1>
+                    <p>Upcoming and recent Steam game releases — April 2026</p>
+                </div>
+            </div>
+            <div class="page-hero-stats">
+                <div class="hero-stat"><span class="hero-stat-val">148</span><span class="hero-stat-label">Releases This Month</span></div>
+                <div class="hero-stat-sep"></div>
+                <div class="hero-stat"><span class="hero-stat-val">32</span><span class="hero-stat-label">Upcoming This Week</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month Nav -->
+    <div class="tabs-bar">
+        <button class="tab-btn">← March</button>
+        <button class="tab-btn tab-active">April 2026</button>
+        <button class="tab-btn">May →</button>
+    </div>
+
+    <main class="page-main">
+        <!-- Calendar Grid + Upcoming List side-by-side -->
+        <div class="cal-layout">
+
+            <!-- Calendar -->
+            <div class="cal-grid glass-panel">
+                <div class="cal-header">
+                    <div class="cal-day-label">Mon</div>
+                    <div class="cal-day-label">Tue</div>
+                    <div class="cal-day-label">Wed</div>
+                    <div class="cal-day-label">Thu</div>
+                    <div class="cal-day-label">Fri</div>
+                    <div class="cal-day-label">Sat</div>
+                    <div class="cal-day-label">Sun</div>
+                </div>
+                <div class="cal-body">
+                    <!-- Week 1: Apr 1-6 (Apr 1 = Tue) -->
+                    <div class="cal-cell empty"></div>
+                    <div class="cal-cell has-release"><span class="cal-num">1</span><span class="cal-dot"></span></div>
+                    <div class="cal-cell"><span class="cal-num">2</span></div>
+                    <div class="cal-cell has-release"><span class="cal-num">3</span><span class="cal-dot"></span></div>
+                    <div class="cal-cell"><span class="cal-num">4</span></div>
+                    <div class="cal-cell"><span class="cal-num">5</span></div>
+                    <div class="cal-cell"><span class="cal-num">6</span></div>
+                    <!-- Week 2 -->
+                    <div class="cal-cell"><span class="cal-num">7</span></div>
+                    <div class="cal-cell has-release"><span class="cal-num">8</span><span class="cal-dot"></span></div>
+                    <div class="cal-cell"><span class="cal-num">9</span></div>
+                    <div class="cal-cell has-release"><span class="cal-num">10</span><span class="cal-dot big-release"></span></div>
+                    <div class="cal-cell"><span class="cal-num">11</span></div>
+                    <div class="cal-cell has-release"><span class="cal-num">12</span><span class="cal-dot"></span></div>
+                    <div class="cal-cell"><span class="cal-num">13</span></div>
+                    <!-- Week 3 -->
+                    <div class="cal-cell has-release"><span class="cal-num">14</span><span class="cal-dot"></span></div>
+                    <div class="cal-cell"><span class="cal-num">15</span></div>
+                    <div class="cal-cell has-release"><span class="cal-num">16</span><span class="cal-dot"></span></div>
+                    <div class="cal-cell today"><span class="cal-num">17</span></div>
+                    <div class="cal-cell has-release upcoming"><span class="cal-num">18</span><span class="cal-dot big-release"></span></div>
+                    <div class="cal-cell upcoming"><span class="cal-num">19</span></div>
+                    <div class="cal-cell upcoming"><span class="cal-num">20</span></div>
+                    <!-- Week 4 -->
+                    <div class="cal-cell upcoming"><span class="cal-num">21</span></div>
+                    <div class="cal-cell upcoming has-release"><span class="cal-num">22</span><span class="cal-dot"></span></div>
+                    <div class="cal-cell upcoming"><span class="cal-num">23</span></div>
+                    <div class="cal-cell upcoming has-release"><span class="cal-num">24</span><span class="cal-dot big-release"></span></div>
+                    <div class="cal-cell upcoming"><span class="cal-num">25</span></div>
+                    <div class="cal-cell upcoming"><span class="cal-num">26</span></div>
+                    <div class="cal-cell upcoming"><span class="cal-num">27</span></div>
+                    <!-- Week 5 -->
+                    <div class="cal-cell upcoming has-release"><span class="cal-num">28</span><span class="cal-dot"></span></div>
+                    <div class="cal-cell upcoming"><span class="cal-num">29</span></div>
+                    <div class="cal-cell upcoming has-release"><span class="cal-num">30</span><span class="cal-dot"></span></div>
+                    <div class="cal-cell empty"></div>
+                    <div class="cal-cell empty"></div>
+                    <div class="cal-cell empty"></div>
+                    <div class="cal-cell empty"></div>
+                </div>
+                <div class="cal-legend">
+                    <span class="legend-item"><span class="legend-dot"></span> Release</span>
+                    <span class="legend-item"><span class="legend-dot big-release"></span> Major Release</span>
+                    <span class="legend-item"><span class="legend-today-box"></span> Today</span>
+                </div>
+            </div>
+
+            <!-- Upcoming Releases -->
+            <div class="upcoming-list glass-panel">
+                <div class="upcoming-header">Upcoming Releases</div>
+
+                <div class="release-group">
+                    <div class="release-date-label">Apr 18, 2026</div>
+                    <div class="release-item big-item">
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/2054970/capsule_sm_120.jpg" class="release-icon" alt="">
+                        <div class="release-info">
+                            <a href="#" class="release-name">Dragon's Dogma 2: Mystic Spearhand DLC</a>
+                            <span class="release-tags"><span class="tag">DLC</span><span class="tag">RPG</span></span>
+                        </div>
+                        <span class="release-price">$14.99</span>
+                    </div>
+                </div>
+
+                <div class="release-group">
+                    <div class="release-date-label">Apr 22, 2026</div>
+                    <div class="release-item">
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/1938090/capsule_sm_120.jpg" class="release-icon" alt="">
+                        <div class="release-info">
+                            <a href="#" class="release-name">Hollow Knight: Silksong</a>
+                            <span class="release-tags"><span class="tag">Metroidvania</span><span class="tag">2D</span></span>
+                        </div>
+                        <span class="release-price">$19.99</span>
+                    </div>
+                </div>
+
+                <div class="release-group">
+                    <div class="release-date-label">Apr 24, 2026</div>
+                    <div class="release-item big-item">
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/2161700/capsule_sm_120.jpg" class="release-icon" alt="">
+                        <div class="release-info">
+                            <a href="#" class="release-name">Ghost of Tsushima 2</a>
+                            <span class="release-tags"><span class="tag">Action</span><span class="tag">Open World</span></span>
+                        </div>
+                        <span class="release-price">$69.99</span>
+                    </div>
+                    <div class="release-item">
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/413150/capsule_sm_120.jpg" class="release-icon" alt="">
+                        <div class="release-info">
+                            <a href="#" class="release-name">Dead Space Remake 2</a>
+                            <span class="release-tags"><span class="tag">Horror</span><span class="tag">Action</span></span>
+                        </div>
+                        <span class="release-price">$59.99</span>
+                    </div>
+                </div>
+
+                <div class="release-group">
+                    <div class="release-date-label">Apr 28, 2026</div>
+                    <div class="release-item">
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/271590/capsule_sm_120.jpg" class="release-icon" alt="">
+                        <div class="release-info">
+                            <a href="#" class="release-name">Factorio: Space Age Update 2.1</a>
+                            <span class="release-tags"><span class="tag">Strategy</span><span class="tag">Free Update</span></span>
+                        </div>
+                        <span class="release-price free-tag">Free</span>
+                    </div>
+                </div>
+
+                <div class="release-group">
+                    <div class="release-date-label">Apr 30, 2026</div>
+                    <div class="release-item">
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/1551360/capsule_sm_120.jpg" class="release-icon" alt="">
+                        <div class="release-info">
+                            <a href="#" class="release-name">Hades III</a>
+                            <span class="release-tags"><span class="tag">Roguelike</span><span class="tag">Early Access</span></span>
+                        </div>
+                        <span class="release-price">$29.99</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Releases Table -->
+        <h3 style="color:#fff;margin-bottom:16px;font-size:1.1rem;display:flex;gap:8px;align-items:center;"><i class="fas fa-clock text-gold"></i> Recent Releases</h3>
+        <div class="table-container glass-panel">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>App ID</th>
+                        <th>Game</th>
+                        <th>Type</th>
+                        <th class="text-right">Release Date</th>
+                        <th class="text-right">Price</th>
+                        <th class="text-right">Peak Players</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="col-id"><a href="#">2920290</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/2536360/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Helldivers 2: Illuminate War</a></div></td>
+                        <td><span class="type-badge type-dlc">DLC</span></td>
+                        <td class="text-right num-cell muted-text">Apr 16, 2026</td>
+                        <td class="text-right num-cell">$9.99</td>
+                        <td class="text-right num-cell current-players">892,340</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">2810030</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/1623730/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Palworld: Feybreak</a></div></td>
+                        <td><span class="type-badge type-dlc">DLC</span></td>
+                        <td class="text-right num-cell muted-text">Apr 14, 2026</td>
+                        <td class="text-right num-cell">Free</td>
+                        <td class="text-right num-cell current-players">521,210</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">2104850</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/1174180/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Kingdom Come: Deliverance II</a></div></td>
+                        <td><span class="type-badge type-game">Game</span></td>
+                        <td class="text-right num-cell muted-text">Apr 12, 2026</td>
+                        <td class="text-right num-cell">$49.99</td>
+                        <td class="text-right num-cell current-players">312,890</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">2310790</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/292030/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Frostpunk 2: Arctic Stories</a></div></td>
+                        <td><span class="type-badge type-dlc">DLC</span></td>
+                        <td class="text-right num-cell muted-text">Apr 8, 2026</td>
+                        <td class="text-right num-cell">$19.99</td>
+                        <td class="text-right num-cell current-players">89,320</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">2540190</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/413150/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Vampire Survivors: Crimson Night DLC</a></div></td>
+                        <td><span class="type-badge type-dlc">DLC</span></td>
+                        <td class="text-right num-cell muted-text">Apr 3, 2026</td>
+                        <td class="text-right num-cell">$1.99</td>
+                        <td class="text-right num-cell current-players">42,103</td>
+                    </tr>
+                    <tr>
+                        <td class="col-id"><a href="#">2204360</a></td>
+                        <td><div class="game-name-cell"><img src="https://steamcdn-a.akamaihd.net/steam/apps/570/capsule_sm_120.jpg" class="game-icon" alt=""><a href="#" class="game-name">Nova Drift: Endless Expanse</a></div></td>
+                        <td><span class="type-badge type-game">Game</span></td>
+                        <td class="text-right num-cell muted-text">Apr 1, 2026</td>
+                        <td class="text-right num-cell">$14.99</td>
+                        <td class="text-right num-cell current-players">18,920</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo"><i class="fas fa-database"></i> SteamDB</div>
+            <div class="footer-links"><a href="#">About</a><a href="#">FAQ</a><a href="#">Discord</a><a href="#">Twitter</a><a href="#">Extension</a><a href="#">API</a></div>
+            <div class="footer-legal"><p>Not affiliated with Valve Corporation. All trademarks are property of their respective owners.</p></div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator — SteamDB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" class="logo"><i class="fas fa-database"></i><span>SteamDB</span></a>
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for games, apps, packages, developers..." class="search-input">
+                    <span class="search-shortcut">/</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <div class="dropdown-wrapper">
+                    <a href="sales.html" class="nav-link"><i class="fas fa-percent"></i> Sales <i class="fas fa-chevron-down caret"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-fire"></i> Current Sales</a>
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-percentage"></i> Upcoming Sales</a>
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-history"></i> Price History</a>
+                    </div>
+                </div>
+                <div class="dropdown-wrapper">
+                    <a href="charts.html" class="nav-link"><i class="fas fa-chart-bar"></i> Charts <i class="fas fa-chevron-down caret"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-users"></i> Most Played</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-chart-line"></i> Trending</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-star"></i> Top Rated</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-clock"></i> New Releases</a>
+                    </div>
+                </div>
+                <div class="dropdown-wrapper">
+                    <a href="database.html" class="nav-link"><i class="fas fa-database"></i> Database <i class="fas fa-chevron-down caret"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-gamepad"></i> Apps</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-box-open"></i> Packages</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-cubes"></i> Bundles</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-user-tag"></i> Developers</a>
+                    </div>
+                </div>
+                <a href="calculator.html" class="nav-link nav-active"><i class="fas fa-calculator"></i> Calculator</a>
+                <a href="calendar.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Calendar</a>
+                <div class="divider"></div>
+                <button class="sign-in-btn"><i class="fab fa-steam"></i> Sign in</button>
+            </div>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="page-hero">
+        <div class="page-hero-inner">
+            <div class="page-hero-title">
+                <i class="fas fa-calculator text-blue"></i>
+                <div>
+                    <h1>Steam Calculator</h1>
+                    <p>Find out how much a Steam account is worth</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="page-main">
+        <!-- Search Box -->
+        <div class="calc-search-box glass-panel">
+            <h2>Enter a Steam Profile</h2>
+            <p>Enter your Steam Profile URL, custom URL or Steam ID to calculate your profile's worth.</p>
+            <div class="calc-input-row">
+                <div class="calc-input-wrap">
+                    <i class="fab fa-steam"></i>
+                    <input type="text" class="calc-input" placeholder="https://steamcommunity.com/id/username  or  76561198...">
+                </div>
+                <button class="calc-btn"><i class="fas fa-calculator"></i> Calculate</button>
+            </div>
+            <div class="calc-examples">
+                <span>Examples:</span>
+                <a href="#">steamcommunity.com/id/gaben</a>
+                <a href="#">76561197960287930</a>
+                <a href="#">gaben</a>
+            </div>
+        </div>
+
+        <!-- Demo Result Card -->
+        <div class="calc-result glass-panel">
+            <div class="calc-profile-header">
+                <div class="calc-avatar">
+                    <img src="https://avatars.steamstatic.com/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full.jpg" alt="Profile" style="width:80px;height:80px;border-radius:50%;border:3px solid var(--accent-blue)">
+                </div>
+                <div class="calc-profile-info">
+                    <h3>gaben</h3>
+                    <span class="steam-id muted-text">SteamID: 76561197960287930</span>
+                    <div class="profile-badges">
+                        <span class="badge-item"><i class="fas fa-clock"></i> Member since 2003</span>
+                        <span class="badge-item"><i class="fas fa-trophy"></i> Level 281</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-stats-grid">
+                <div class="calc-stat-card glass-panel">
+                    <i class="fas fa-dollar-sign text-green"></i>
+                    <div class="calc-stat-val">$7,842.10</div>
+                    <div class="calc-stat-label">Total Worth</div>
+                </div>
+                <div class="calc-stat-card glass-panel">
+                    <i class="fas fa-gamepad text-blue"></i>
+                    <div class="calc-stat-val">7,419</div>
+                    <div class="calc-stat-label">Games Owned</div>
+                </div>
+                <div class="calc-stat-card glass-panel">
+                    <i class="fas fa-clock text-orange"></i>
+                    <div class="calc-stat-val">48,291 hrs</div>
+                    <div class="calc-stat-label">Time Played</div>
+                </div>
+                <div class="calc-stat-card glass-panel">
+                    <i class="fas fa-medal text-gold"></i>
+                    <div class="calc-stat-val">14,203</div>
+                    <div class="calc-stat-label">Achievements</div>
+                </div>
+                <div class="calc-stat-card glass-panel">
+                    <i class="fas fa-star text-purple"></i>
+                    <div class="calc-stat-val">9,821</div>
+                    <div class="calc-stat-label">Reviews Given</div>
+                </div>
+                <div class="calc-stat-card glass-panel">
+                    <i class="fas fa-users text-blue"></i>
+                    <div class="calc-stat-val">289</div>
+                    <div class="calc-stat-label">Friends</div>
+                </div>
+            </div>
+
+            <!-- Top Games -->
+            <div class="calc-top-games">
+                <h4><i class="fas fa-fire text-orange"></i> Most Played Games</h4>
+                <div class="top-games-list">
+                    <div class="top-game-row">
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/570/capsule_sm_120.jpg" class="game-icon" alt="">
+                        <span class="game-name">Dota 2</span>
+                        <div class="top-game-bar-track"><div class="top-game-bar" style="width:100%"></div></div>
+                        <span class="num-cell muted-text">9,280 hrs</span>
+                    </div>
+                    <div class="top-game-row">
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/730/capsule_sm_120.jpg" class="game-icon" alt="">
+                        <span class="game-name">Counter-Strike 2</span>
+                        <div class="top-game-bar-track"><div class="top-game-bar" style="width:64%"></div></div>
+                        <span class="num-cell muted-text">5,941 hrs</span>
+                    </div>
+                    <div class="top-game-row">
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/440/capsule_sm_120.jpg" class="game-icon" alt="">
+                        <span class="game-name">Team Fortress 2</span>
+                        <div class="top-game-bar-track"><div class="top-game-bar" style="width:38%"></div></div>
+                        <span class="num-cell muted-text">3,482 hrs</span>
+                    </div>
+                    <div class="top-game-row">
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/1086940/capsule_sm_120.jpg" class="game-icon" alt="">
+                        <span class="game-name">Baldur's Gate 3</span>
+                        <div class="top-game-bar-track"><div class="top-game-bar" style="width:14%"></div></div>
+                        <span class="num-cell muted-text">1,310 hrs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo"><i class="fas fa-database"></i> SteamDB</div>
+            <div class="footer-links"><a href="#">About</a><a href="#">FAQ</a><a href="#">Discord</a><a href="#">Twitter</a><a href="#">Extension</a><a href="#">API</a></div>
+            <div class="footer-legal"><p>Not affiliated with Valve Corporation. All trademarks are property of their respective owners.</p></div>
+        </div>
+    </footer>
+</body>
+</html>

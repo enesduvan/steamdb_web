@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SteamDB - Steam Database</title>
+    <meta name="description" content="SteamDB is a database of everything on Steam. Tracking sales, charts, and statistics for every game on Steam.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-database"></i>
+                    <span>SteamDB</span>
+                </a>
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for games, apps, packages, developers..." class="search-input">
+                    <span class="search-shortcut">/</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <div class="dropdown-wrapper">
+                    <a href="sales.html" class="nav-link"><i class="fas fa-percent"></i> Sales <i class="fas fa-chevron-down" style="font-size: 0.6rem; margin-left: 2px; color: var(--text-muted)"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-fire"></i> Current Sales</a>
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-percentage"></i> Upcoming Sales</a>
+                        <a href="sales.html" class="dropdown-item"><i class="fas fa-history"></i> Price History</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown-wrapper">
+                    <a href="charts.html" class="nav-link"><i class="fas fa-chart-bar"></i> Charts <i class="fas fa-chevron-down" style="font-size: 0.6rem; margin-left: 2px; color: var(--text-muted)"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-users"></i> Most Played</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-chart-line"></i> Trending</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-star"></i> Top Rated</a>
+                        <a href="charts.html" class="dropdown-item"><i class="fas fa-clock"></i> New Releases</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown-wrapper">
+                    <a href="database.html" class="nav-link"><i class="fas fa-database"></i> Database <i class="fas fa-chevron-down" style="font-size: 0.6rem; margin-left: 2px; color: var(--text-muted)"></i></a>
+                    <div class="dropdown-menu glass-panel">
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-gamepad"></i> Apps</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-box-open"></i> Packages</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-cubes"></i> Bundles</a>
+                        <a href="database.html" class="dropdown-item"><i class="fas fa-user-tag"></i> Developers</a>
+                    </div>
+                </div>
+
+                <a href="calculator.html" class="nav-link"><i class="fas fa-calculator"></i> Calculator</a>
+                <a href="calendar.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Calendar</a>
+                <div class="divider"></div>
+                <button class="sign-in-btn"><i class="fab fa-steam"></i> Sign in</button>
+            </div>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Global Stats Header -->
+    <header class="stats-header">
+        <div class="stats-container">
+            <div class="stat-box glass-panel">
+                <i class="fas fa-users text-blue"></i>
+                <div class="stat-info">
+                    <div class="stat-value">30,142,593</div>
+                    <div class="stat-label">Online In Steam</div>
+                </div>
+            </div>
+            <div class="stat-box glass-panel">
+                <i class="fas fa-gamepad text-green"></i>
+                <div class="stat-info">
+                    <div class="stat-value">9,521,084</div>
+                    <div class="stat-label">Playing A Game</div>
+                </div>
+            </div>
+            <div class="stat-box glass-panel">
+                <i class="fas fa-box-open text-purple"></i>
+                <div class="stat-info">
+                    <div class="stat-value">171,842</div>
+                    <div class="stat-label">Apps Tracked</div>
+                </div>
+            </div>
+            <div class="stat-box glass-panel">
+                <i class="fas fa-cube text-orange"></i>
+                <div class="stat-info">
+                    <div class="stat-value">524,193</div>
+                    <div class="stat-label">Packages Tracked</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Most Played Games -->
+        <section class="data-section">
+            <div class="section-header">
+                <h2><i class="fas fa-fire text-orange"></i> Most Played Games Right Now</h2>
+                <a href="charts.html" class="view-all-btn">View all charts <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="table-container glass-panel">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th class="col-id">App ID</th>
+                            <th class="col-name">Name</th>
+                            <th class="col-players text-right">Current Players</th>
+                            <th class="col-peak text-right">24h Peak</th>
+                            <th class="col-alltime text-right">All-Time Peak</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="col-id"><a href="#">730</a></td>
+                            <td class="col-name">
+                                <div class="game-name-cell">
+                                    <img src="https://steamcdn-a.akamaihd.net/steam/apps/730/capsule_sm_120.jpg" alt="Counter-Strike 2" class="game-icon">
+                                    <a href="#" class="game-name">Counter-Strike 2</a>
+                                </div>
+                            </td>
+                            <td class="col-players text-right num-cell current-players">1,423,851</td>
+                            <td class="col-peak text-right num-cell">1,512,930</td>
+                            <td class="col-alltime text-right num-cell">1,818,773</td>
+                        </tr>
+                        <tr>
+                            <td class="col-id"><a href="#">570</a></td>
+                            <td class="col-name">
+                                <div class="game-name-cell">
+                                    <img src="https://steamcdn-a.akamaihd.net/steam/apps/570/capsule_sm_120.jpg" alt="Dota 2" class="game-icon">
+                                    <a href="#" class="game-name">Dota 2</a>
+                                </div>
+                            </td>
+                            <td class="col-players text-right num-cell current-players">721,943</td>
+                            <td class="col-peak text-right num-cell">852,109</td>
+                            <td class="col-alltime text-right num-cell">1,295,114</td>
+                        </tr>
+                        <tr>
+                            <td class="col-id"><a href="#">578080</a></td>
+                            <td class="col-name">
+                                <div class="game-name-cell">
+                                    <img src="https://steamcdn-a.akamaihd.net/steam/apps/578080/capsule_sm_120.jpg" alt="PUBG: BATTLEGROUNDS" class="game-icon">
+                                    <a href="#" class="game-name">PUBG: BATTLEGROUNDS</a>
+                                </div>
+                            </td>
+                            <td class="col-players text-right num-cell current-players">512,093</td>
+                            <td class="col-peak text-right num-cell">681,204</td>
+                            <td class="col-alltime text-right num-cell">3,257,248</td>
+                        </tr>
+                        <tr>
+                            <td class="col-id"><a href="#">1172470</a></td>
+                            <td class="col-name">
+                                <div class="game-name-cell">
+                                    <img src="https://steamcdn-a.akamaihd.net/steam/apps/1172470/capsule_sm_120.jpg" alt="Apex Legends" class="game-icon">
+                                    <a href="#" class="game-name">Apex Legends</a>
+                                </div>
+                            </td>
+                            <td class="col-players text-right num-cell current-players">312,589</td>
+                            <td class="col-peak text-right num-cell">410,293</td>
+                            <td class="col-alltime text-right num-cell">624,589</td>
+                        </tr>
+                        <tr>
+                            <td class="col-id"><a href="#">1086940</a></td>
+                            <td class="col-name">
+                                <div class="game-name-cell">
+                                    <img src="https://steamcdn-a.akamaihd.net/steam/apps/1086940/capsule_sm_120.jpg" alt="Baldur's Gate 3" class="game-icon">
+                                    <a href="#" class="game-name">Baldur's Gate 3</a>
+                                </div>
+                            </td>
+                            <td class="col-players text-right num-cell current-players">124,501</td>
+                            <td class="col-peak text-right num-cell">153,209</td>
+                            <td class="col-alltime text-right num-cell">875,343</td>
+                        </tr>
+                        <tr>
+                            <td class="col-id"><a href="#">271590</a></td>
+                            <td class="col-name">
+                                <div class="game-name-cell">
+                                    <img src="https://steamcdn-a.akamaihd.net/steam/apps/271590/capsule_sm_120.jpg" alt="Grand Theft Auto V" class="game-icon">
+                                    <a href="#" class="game-name">Grand Theft Auto V</a>
+                                </div>
+                            </td>
+                            <td class="col-players text-right num-cell current-players">110,482</td>
+                            <td class="col-peak text-right num-cell">145,920</td>
+                            <td class="col-alltime text-right num-cell">364,548</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="grid-layout">
+            <!-- Trending Games -->
+            <section class="data-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line text-blue"></i> Trending Games</h2>
+                </div>
+                <div class="table-container glass-panel list-view">
+                    <div class="list-item">
+                        <div class="item-rank">1</div>
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/2536360/capsule_sm_120.jpg" alt="Helldivers 2" class="game-icon">
+                        <div class="item-info">
+                            <a href="#" class="game-name">Helldivers 2</a>
+                            <div class="item-meta">Players trending up</div>
+                        </div>
+                        <div class="item-value">+45%</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-rank">2</div>
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/1623730/capsule_sm_120.jpg" alt="Palworld" class="game-icon">
+                        <div class="item-info">
+                            <a href="#" class="game-name">Palworld</a>
+                            <div class="item-meta">Players trending up</div>
+                        </div>
+                        <div class="item-value">+22%</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-rank">3</div>
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/1966720/capsule_sm_120.jpg" alt="Lethal Company" class="game-icon">
+                        <div class="item-info">
+                            <a href="#" class="game-name">Lethal Company</a>
+                            <div class="item-meta">Players trending up</div>
+                        </div>
+                        <div class="item-value">+15%</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-rank">4</div>
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/1203620/capsule_sm_120.jpg" alt="Enshrouded" class="game-icon">
+                        <div class="item-info">
+                            <a href="#" class="game-name">Enshrouded</a>
+                            <div class="item-meta">Players trending up</div>
+                        </div>
+                        <div class="item-value">+8%</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-rank">5</div>
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/413150/capsule_sm_120.jpg" alt="Stardew Valley" class="game-icon">
+                        <div class="item-info">
+                            <a href="#" class="game-name">Stardew Valley</a>
+                            <div class="item-meta">Players trending up</div>
+                        </div>
+                        <div class="item-value">+5%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Popular Releases -->
+            <section class="data-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-star text-gold"></i> Popular Releases</h2>
+                </div>
+                <div class="table-container glass-panel list-view">
+                    <div class="list-item">
+                        <div class="item-rank">1</div>
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/2054970/capsule_sm_120.jpg" alt="Dragon's Dogma 2" class="game-icon">
+                        <div class="item-info">
+                            <a href="#" class="game-name">Dragon's Dogma 2</a>
+                            <div class="item-meta">Positive Reviews</div>
+                        </div>
+                        <div class="item-value rating-badge">82%</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-rank">2</div>
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/2420110/capsule_sm_120.jpg" alt="Horizon Forbidden West" class="game-icon">
+                        <div class="item-info">
+                            <a href="#" class="game-name">Horizon Forbidden West</a>
+                            <div class="item-meta">Positive Reviews</div>
+                        </div>
+                        <div class="item-value rating-badge">91%</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-rank">3</div>
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/2161700/capsule_sm_120.jpg" alt="Persona 3 Reload" class="game-icon">
+                        <div class="item-info">
+                            <a href="#" class="game-name">Persona 3 Reload</a>
+                            <div class="item-meta">Positive Reviews</div>
+                        </div>
+                        <div class="item-value rating-badge">97%</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-rank">4</div>
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/1778820/capsule_sm_120.jpg" alt="Tekken 8" class="game-icon">
+                        <div class="item-info">
+                            <a href="#" class="game-name">Tekken 8</a>
+                            <div class="item-meta">Positive Reviews</div>
+                        </div>
+                        <div class="item-value rating-badge">89%</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-rank">5</div>
+                        <img src="https://steamcdn-a.akamaihd.net/steam/apps/2070850/capsule_sm_120.jpg" alt="Like a Dragon: Infinite Wealth" class="game-icon">
+                        <div class="item-info">
+                            <a href="#" class="game-name">Like a Dragon: Infinite Wealth</a>
+                            <div class="item-meta">Positive Reviews</div>
+                        </div>
+                        <div class="item-value rating-badge">93%</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Info Banner -->
+        <section class="info-banner glass-panel">
+            <div class="banner-content">
+                <h3>About SteamDB</h3>
+                <p>SteamDB is a hobby project and is not affiliated with Valve or Steam. All times on the site are UTC.</p>
+            </div>
+            <div class="banner-actions">
+                <button class="btn btn-primary"><i class="fab fa-twitter"></i> Follow on Twitter</button>
+                <button class="btn btn-secondary"><i class="fab fa-discord"></i> Join Discord</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-database"></i> SteamDB
+            </div>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">FAQ</a>
+                <a href="#">Discord</a>
+                <a href="#">Twitter</a>
+                <a href="#">Extension</a>
+                <a href="#">API</a>
+            </div>
+            <div class="footer-legal">
+                <p>Not affiliated with Valve Corporation. All trademarks are property of their respective owners in the US and other countries.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- JavaScript kaldırıldı - tüm içerik statik HTML -->
+</body>
+</html>
